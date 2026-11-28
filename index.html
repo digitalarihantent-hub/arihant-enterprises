@@ -30,6 +30,47 @@
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "What digital printing services does Arihant Enterprises provide?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Arihant Enterprises provides digital sublimation printing support for polyester fabric, along with fabric dyeing, printed and dyed fabric supply, grey fabric and yarn sourcing, and custom textile development."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Where is Arihant Enterprises located?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Arihant Enterprises is in Diamond Eco Park, Gabheni Circle, Sachin INA, Surat, Gujarat."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How can businesses send a fabric requirement?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Businesses can call +91 98253 36767, use WhatsApp, or submit the inquiry form on this website with the product, quantity, GSM, fabric, shade or design requirements."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Does the company support custom textile development?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. Custom fabric, GSM, width, finish, print and batch requirements can be discussed and evaluated for made-to-order development."
+        }
+      }
+    ]
+  }
+  </script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
     "@type": "LocalBusiness",
     "name": "Arihant Enterprises",
     "url": "https://www.arihantprint.in/",
@@ -272,6 +313,12 @@
     }
     .form-control:focus { outline: none; border-color: var(--brand-orange); box-shadow: 0 0 0 3px rgba(232, 83, 36, 0.1); }
     textarea.form-control { resize: vertical; min-height: 90px; }
+
+    .faq-grid { display: grid; grid-template-columns: 1fr; gap: 12px; margin-top: 22px; }
+    .faq-item { background: #ffffff; border: 1px solid var(--border-color); border-radius: 10px; padding: 18px 20px; }
+    .faq-item h3 { color: var(--brand-navy); font-size: 1rem; margin-bottom: 7px; }
+    .faq-item p { color: #64748b; font-size: 0.9rem; }
+    @media (min-width: 768px) { .faq-grid { grid-template-columns: repeat(2, 1fr); } }
 
     /* CONTACT QUICK CARDS */
     .contact-grid {
@@ -546,6 +593,30 @@
             <button type="submit" class="btn btn-primary" style="width: 100%; justify-content: center;">Send Inquiry via WhatsApp ↗</button>
           </form>
         </div>
+      </div>
+    </section>
+
+    <!-- FAQ SECTION -->
+    <section class="section" id="faq">
+      <div class="section-label">04 / Common Questions</div>
+      <h2>Textile Printing & Fabric Inquiry FAQs</h2>
+      <div class="faq-grid">
+        <article class="faq-item">
+          <h3>What digital printing services are available?</h3>
+          <p>Digital sublimation printing for polyester fabric, along with fabric dyeing, printed and dyed supply, grey fabric and yarn sourcing, and custom textile development.</p>
+        </article>
+        <article class="faq-item">
+          <h3>Where is Arihant Enterprises located?</h3>
+          <p>The factory is in Diamond Eco Park, Gabheni Circle, Sachin INA, Surat, Gujarat.</p>
+        </article>
+        <article class="faq-item">
+          <h3>How can a business send a requirement?</h3>
+          <p>Call or WhatsApp <a href="tel:+919825336767">+91 98253 36767</a>, or use the inquiry form with product, quantity, GSM, shade or design details.</p>
+        </article>
+        <article class="faq-item">
+          <h3>Can fabric specifications be developed to requirement?</h3>
+          <p>GSM, width, finish, print and batch requirements can be discussed and evaluated for made-to-order development.</p>
+        </article>
       </div>
     </section>
 
