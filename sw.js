@@ -1,4 +1,4 @@
-const CACHE = "arihant-erp-v1";
+const CACHE = "arihant-erp-v2";
 const ASSETS = [
   "./erp.html",
   "./erp.css",
@@ -23,6 +23,8 @@ self.addEventListener("activate", (event) => {
 
 self.addEventListener("fetch", (event) => {
   if (event.request.method !== "GET") return;
+  const requestUrl = new URL(event.request.url);
+  if (requestUrl.origin !== self.location.origin || requestUrl.pathname.startsWith("/api/")) return;
   event.respondWith(
     caches.match(event.request).then((cached) =>
       cached || fetch(event.request).then((response) => {

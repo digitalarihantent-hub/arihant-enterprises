@@ -11,25 +11,43 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <link rel="icon" type="image/png" sizes="192x192" href="/favicon.png" />
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="erp.css" />
 </head>
 <body>
   <header class="topbar">
     <button class="menu-button" id="menuButton" type="button" aria-expanded="false" aria-controls="sidebar">☰</button>
     <a class="brand" href="index.html" aria-label="Arihant Enterprises website"><img src="logo.jpeg" alt="Arihant Enterprises" /></a>
-    <a class="back-link" href="index.html">← Website</a>
+    <div class="topbar-actions"><button class="secondary-button logout-button" id="logoutButton" type="button" hidden>Sign out</button><a class="back-link" href="index.html">← Website</a></div>
   </header>
-  <div class="layout">
+  <section class="auth-gate" id="authGate" hidden>
+    <div class="auth-card">
+      <h1 id="authTitle">Sign in</h1>
+      <p class="auth-description" id="authDescription">Sign in with your ERP account.</p>
+      <form class="auth-form" id="loginForm">
+        <label>Login ID<input name="login" autocomplete="username" required /></label>
+        <label>Password<input name="password" type="password" autocomplete="current-password" required /></label>
+        <button type="submit" class="primary-button">Sign in</button>
+      </form>
+      <form class="auth-form" id="setupForm" hidden>
+        <label>Initial admin setup key<input name="setupKey" type="password" autocomplete="off" required /></label>
+        <label>Admin name<input name="name" autocomplete="name" required /></label>
+        <label>Login ID<input name="login" autocomplete="username" minlength="3" required /></label>
+        <label>Password (at least 12 characters)<input name="password" type="password" autocomplete="new-password" minlength="12" required /></label>
+        <button type="submit" class="primary-button">Create first admin</button>
+      </form>
+      <p class="auth-footnote">Passwords are stored as salted hashes. Keep the setup key private and remove it from the server environment after the first admin is created.</p>
+    </div>
+  </section>
+  <div class="layout" hidden>
     <aside class="sidebar" id="sidebar" aria-label="ERP modules">
       <div class="sidebar-title">Arihant ERP</div>
       <nav class="erp-nav">
-        <button type="button" class="active" data-panel="overview">Overview</button>
-        <button type="button" data-panel="parties">Party Master</button>
-        <button type="button" data-panel="users">User & Roles</button>
-        <button type="button" data-panel="quality">Quality Master</button>
-        <button type="button" data-panel="costing">Production Costing</button>
-        <button type="button" data-panel="reports">Reports</button>
+        <button type="button" class="active" data-panel="overview" data-roles="admin production accounts sales viewer">Overview</button>
+        <button type="button" data-panel="parties" data-roles="admin production accounts sales viewer">Party Master</button>
+        <button type="button" data-panel="users" data-roles="admin">User & Roles</button>
+        <button type="button" data-panel="quality" data-roles="admin production accounts sales viewer">Quality Master</button>
+        <button type="button" data-panel="costing" data-roles="admin production">Production Costing</button>
+        <button type="button" data-panel="reports" data-roles="admin production accounts viewer">Reports</button>
       </nav>
     </aside>
     <main>
@@ -38,10 +56,11 @@
           <div class="eyebrow">Arihant ERP / Foundation</div>
           <h1 id="pageTitle">Operations Dashboard</h1>
         </div>
+        <div class="signed-in-user" id="signedInUser"></div>
         <button class="install-button" id="installButton" type="button" hidden>Install App</button>
       </div>
       <div class="notice">
-        <strong>Demo PWA:</strong> records इस browser के localStorage में रहते हैं। PC/mobile अलग होने पर sync नहीं होगा; shared ERP के लिए login, database और server अगले step में चाहिए।
+        <strong>Shared database:</strong> ERP records server की SQLite database में रहते हैं। दूसरे devices से access के लिए verified HTTPS hosting/network setup अभी बाकी है।
       </div>
       <section class="panel active" id="overview">
         <div class="metric-grid">
@@ -58,46 +77,53 @@
       <section class="panel" id="parties">
         <h2>Party Master</h2><p>Customer, supplier या jobber party record करें।</p>
         <form class="erp-form" id="partyForm">
+          <input type="hidden" name="id" />
           <label>Party Code<input name="code" required placeholder="जैसे P-001" /></label>
           <label>Party Name<input name="name" required placeholder="Firm / customer name" /></label>
           <label>Type<select name="type" required><option>Customer</option><option>Supplier</option><option>Jobber</option></select></label>
           <label>Phone<input name="phone" inputmode="tel" /></label>
           <label>GSTIN<input name="gstin" maxlength="15" placeholder="Optional" /></label>
           <button type="submit" class="primary-button">Save Party</button>
+          <button type="reset" class="secondary-button cancel-edit" hidden>Cancel edit</button>
         </form>
-        <div class="table-wrap"><table><thead><tr><th>Code</th><th>Name</th><th>Type</th><th>Phone</th></tr></thead><tbody id="partyTable"></tbody></table></div>
+        <div class="table-wrap"><table><thead><tr><th>Code</th><th>Name</th><th>Type</th><th>Phone</th><th>Action</th></tr></thead><tbody id="partyTable"></tbody></table></div>
       </section>
       <section class="panel" id="users">
-        <h2>User & Roles</h2><p>Admin-managed demo users। Real authentication बाद के shared-backend step में लगेगा।</p>
+        <h2>User & Roles</h2><p>Admin-managed user accounts and role access.</p>
         <form class="erp-form" id="userForm">
+          <input type="hidden" name="id" />
           <label>User Name<input name="name" required /></label>
           <label>Login ID<input name="login" required /></label>
-          <label>Role<select name="role" required><option>Admin</option><option>Production</option><option>Accounts</option><option>Sales</option><option>Viewer</option></select></label>
+          <label>Password<input name="password" type="password" autocomplete="new-password" minlength="12" required /></label>
+          <label>Role<select name="role" required><option value="production">Production</option><option value="sales">Sales</option><option value="accounts">Accounts</option><option value="viewer">Viewer</option><option value="admin">Admin</option></select></label>
           <label>Status<select name="status"><option>Active</option><option>Inactive</option></select></label>
           <button type="submit" class="primary-button">Save User</button>
+          <button type="reset" class="secondary-button cancel-edit" hidden>Cancel edit</button>
         </form>
-        <div class="table-wrap"><table><thead><tr><th>Name</th><th>Login</th><th>Role</th><th>Status</th></tr></thead><tbody id="userTable"></tbody></table></div>
+        <div class="table-wrap"><table><thead><tr><th>Name</th><th>Login</th><th>Role</th><th>Status</th><th>Action</th></tr></thead><tbody id="userTable"></tbody></table></div>
       </section>
       <section class="panel" id="quality">
         <h2>Quality Master</h2><p>Fabric/design processing quality specifications।</p>
         <form class="erp-form" id="qualityForm">
+          <input type="hidden" name="id" />
           <label>Quality Code<input name="code" required placeholder="जैसे Q-001" /></label>
           <label>Quality Name<input name="name" required /></label>
           <label>Fabric Type<input name="fabric" required placeholder="Polyester / Cotton etc." /></label>
           <label>GSM<input name="gsm" type="number" min="0" step="0.01" /></label>
           <label>Width (meters)<input name="width" type="number" min="0" step="0.01" /></label>
           <button type="submit" class="primary-button">Save Quality</button>
+          <button type="reset" class="secondary-button cancel-edit" hidden>Cancel edit</button>
         </form>
-        <div class="table-wrap"><table><thead><tr><th>Code</th><th>Name</th><th>Fabric</th><th>GSM</th><th>Width</th></tr></thead><tbody id="qualityTable"></tbody></table></div>
+        <div class="table-wrap"><table><thead><tr><th>Code</th><th>Name</th><th>Fabric</th><th>GSM</th><th>Width</th><th>Action</th></tr></thead><tbody id="qualityTable"></tbody></table></div>
       </section>
       <section class="panel" id="costing">
         <h2>Design-wise Production Costing</h2>
         <p>केवल दर्ज units/rates का direct arithmetic। कोई tax या assumed overhead नहीं।</p>
         <form class="erp-form costing-form" id="costingForm">
-          <label>Date<input name="date" type="date" required /></label>
-          <label>Party<select name="party" id="partySelect" required></select></label>
+          <label>Date<input id="date" name="date" type="date" required /></label>
+          <label>Party<select name="partyId" id="partySelect" required></select></label>
           <label>Design ID<input name="design" required placeholder="12603" /></label>
-          <label>Quality<select name="quality" id="qualitySelect"></select></label>
+          <label>Quality<select name="qualityId" id="qualitySelect"></select></label>
           <label>Printed meters<input name="printedMeters" type="number" min="0" step="0.01" required /></label>
           <fieldset><legend>Printing / Paper</legend>
             <label>Paper quantity (meters)<input name="paperQty" type="number" min="0" step="0.01" /></label>
