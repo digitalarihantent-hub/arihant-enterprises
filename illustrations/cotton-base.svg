@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 520" fill="none">
+  <rect width="720" height="520" rx="28" fill="#FFF5EF"/>
+  <path d="M142 113h436v294H142z" fill="#fff" stroke="#1E2342" stroke-width="8"/>
+  <path d="M169 140h382v240H169z" fill="#F8FAFC"/>
+  <path d="M169 140h382v240H169z" fill="url(#cotton-weave)"/>
+  <path d="M234 260c28-38 66-39 99-2-29 36-68 38-99 2Z" fill="#E85324"/>
+  <path d="M333 260c28-38 66-39 99-2-29 36-68 38-99 2Z" fill="#1E2342"/>
+  <path d="M432 260c28-38 66-39 99-2-29 36-68 38-99 2Z" fill="#E85324"/>
+  <path d="M283 259c15-31 16-57 2-82m99 83c15-31 16-57 2-82m99 83c15-31 16-57 2-82" stroke="#fff" stroke-width="7" stroke-linecap="round"/>
+  <path d="M218 320h284" stroke="#1E2342" stroke-width="6" stroke-linecap="round" opacity=".3"/>
+  <circle cx="190" cy="170" r="7" fill="#E85324"/>
+  <circle cx="530" cy="350" r="7" fill="#E85324"/>
+  <defs>
+    <pattern id="cotton-weave" width="28" height="28" patternUnits="userSpaceOnUse">
+      <path d="M0 0h28v12H0zm0 16h28v12H0z" fill="#E2E8F0"/>
+      <path d="M0 0h12v28H0zm16 0h12v28H16z" fill="#F8FAFC" opacity=".92"/>
+    </pattern>
+  </defs>
+</svg>
