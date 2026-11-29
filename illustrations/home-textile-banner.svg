@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 920" fill="none">
+  <defs>
+    <linearGradient id="backdrop" x1="120" y1="70" x2="1050" y2="880" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#F5E9D8"/>
+      <stop offset=".55" stop-color="#E9C9C0"/>
+      <stop offset="1" stop-color="#D98D78"/>
+    </linearGradient>
+    <linearGradient id="coral-cloth" x1="270" y1="110" x2="820" y2="720" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#F47B53"/>
+      <stop offset=".48" stop-color="#E85324"/>
+      <stop offset="1" stop-color="#9D341F"/>
+    </linearGradient>
+    <linearGradient id="teal-cloth" x1="560" y1="110" x2="1110" y2="790" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#65B6A9"/>
+      <stop offset=".52" stop-color="#28796F"/>
+      <stop offset="1" stop-color="#174D4A"/>
+    </linearGradient>
+    <linearGradient id="navy-cloth" x1="170" y1="600" x2="940" y2="890" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#444D7A"/>
+      <stop offset=".5" stop-color="#252C53"/>
+      <stop offset="1" stop-color="#171D39"/>
+    </linearGradient>
+    <pattern id="botanical" width="154" height="154" patternUnits="userSpaceOnUse">
+      <rect width="154" height="154" fill="#F5E9D8"/>
+      <path d="M77 20c-10 18-11 34 0 48 11-14 10-30 0-48ZM35 57c20-2 34 4 41 20-18 7-33 0-41-20Zm84 0c-20-2-34 4-41 20 18 7 33 0 41-20ZM37 118c20-2 33-10 39-27-19-5-33 5-39 27Zm82 0c-20-2-33-10-39-27 19-5 33 5 39 27Z" fill="#E85324"/>
+      <path d="M77 67v65M77 98 52 76m25 22 25-22m-25 43-25-20m25 20 25-20" stroke="#1E2342" stroke-width="5" stroke-linecap="round"/>
+      <circle cx="18" cy="21" r="5" fill="#24796F"/>
+      <circle cx="136" cy="136" r="5" fill="#24796F"/>
+    </pattern>
+    <pattern id="woven-stripe" width="86" height="86" patternUnits="userSpaceOnUse" patternTransform="rotate(32)">
+      <rect width="86" height="86" fill="#E85324"/>
+      <path d="M0 0h18v86H0Zm34 0h8v86h-8Zm30 0h18v86H64Z" fill="#F6C764"/>
+      <path d="M48 0h7v86h-7Z" fill="#1E2342"/>
+    </pattern>
+    <pattern id="teal-flower" width="128" height="128" patternUnits="userSpaceOnUse">
+      <rect width="128" height="128" fill="#24796F"/>
+      <path d="M64 24c-7 11-7 20 0 28 7-8 7-17 0-28Zm-31 31c12-1 20 3 24 12-10 5-19 0-24-12Zm62 0c-12-1-20 3-24 12 10 5 19 0 24-12ZM33 99c12-1 20-6 24-16-11-3-20 3-24 16Zm62 0c-12-1-20-6-24-16 11-3 20 3 24 16Z" fill="#F6C764"/>
+      <path d="M64 52v46m0-24L45 59m19 15 19-16" stroke="#F5E9D8" stroke-width="4" stroke-linecap="round"/>
+    </pattern>
+    <pattern id="navy-diamond" width="74" height="74" patternUnits="userSpaceOnUse">
+      <rect width="74" height="74" fill="#1E2342"/>
+      <path d="m37 8 29 29-29 29L8 37 37 8Z" stroke="#F6C764" stroke-width="4"/>
+      <circle cx="37" cy="37" r="7" fill="#E85324"/>
+    </pattern>
+    <filter id="soft-shadow" x="-30%" y="-30%" width="160%" height="170%">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="18"/>
+      <feOffset dy="18"/>
+      <feComponentTransfer><feFuncA type="linear" slope=".24"/></feComponentTransfer>
+      <feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <clipPath id="swatch-a">
+      <path d="M96 191 533 84l213 84-68 490-447 83-145-96 51-454Z"/>
+    </clipPath>
+    <clipPath id="swatch-b">
+      <path d="m546 103 449 72 133 152-106 405-447-86-115-131 86-412Z"/>
+    </clipPath>
+  </defs>
+  <rect width="1200" height="920" fill="url(#backdrop)"/>
+  <circle cx="1070" cy="115" r="214" fill="#F6C764" opacity=".8"/>
+  <circle cx="143" cy="786" r="262" fill="#E85324" opacity=".16"/>
+  <path d="M0 214c206-74 326-66 463-3 136 62 250 56 391-23 142-79 255-81 346-47v779H0V214Z" fill="#F4E7D7" opacity=".62"/>
+
+  <g filter="url(#soft-shadow)" transform="rotate(-8 413 383)">
+    <path d="M96 191 533 84l213 84-68 490-447 83-145-96 51-454Z" fill="url(#coral-cloth)"/>
+    <g clip-path="url(#swatch-a)">
+      <path d="M73 174 540 73l219 99-74 516-467 85-166-108 21-491Z" fill="url(#botanical)"/>
+      <path d="M96 191 301 142l145 639-215 41-145-96 51-535Z" fill="#1E2342" opacity=".1"/>
+      <path d="m524 94 222 74-68 490-48-18 40-465-174-62 28-19Z" fill="#fff" opacity=".22"/>
+      <path d="M98 650 671 510" stroke="#1E2342" stroke-width="14" opacity=".12"/>
+    </g>
+  </g>
+
+  <g filter="url(#soft-shadow)" transform="rotate(8 812 428)">
+    <path d="m546 103 449 72 133 152-106 405-447-86-115-131 86-412Z" fill="url(#teal-cloth)"/>
+    <g clip-path="url(#swatch-b)">
+      <path d="m548 88 454 76 139 163-110 419-461-86-126-143 104-429Z" fill="url(#teal-flower)"/>
+      <path d="m568 99 115 18-107 508-91-72 83-454Z" fill="#102F35" opacity=".18"/>
+      <path d="m1004 175 122 149-106 408-47-21 99-375-98-131 30-30Z" fill="#fff" opacity=".16"/>
+    </g>
+  </g>
+
+  <g filter="url(#soft-shadow)" transform="rotate(-3 652 758)">
+    <path d="m224 669 557-123 300 139-22 136-577 97-277-129 19-120Z" fill="url(#navy-cloth)"/>
+    <path d="m224 669 557-123 300 139-22 136-577 97-277-129 19-120Z" fill="url(#navy-diamond)" opacity=".92"/>
+    <path d="m224 669 277 129-19 120-277-129 19-120Z" fill="#151B36" opacity=".48"/>
+    <path d="m781 546 300 139-22 136-278-152V546Z" fill="#fff" opacity=".13"/>
+  </g>
+
+  <g transform="translate(832 275) rotate(15)">
+    <ellipse cx="92" cy="204" rx="76" ry="206" fill="#F6C764"/>
+    <path d="M92 -2h131v412H92c-42 0-76-92-76-206S50-2 92-2Z" fill="url(#woven-stripe)"/>
+    <ellipse cx="223" cy="204" rx="37" ry="206" fill="#E9B44E"/>
+    <ellipse cx="223" cy="204" rx="19" ry="167" fill="#F5E9D8"/>
+    <path d="M47 22c26 61 39 118 39 182S73 324 47 386" stroke="#fff" stroke-width="11" opacity=".24"/>
+  </g>
+</svg>
