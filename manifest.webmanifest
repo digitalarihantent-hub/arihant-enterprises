@@ -1,0 +1,18 @@
+{
+  "name": "Arihant Enterprises ERP",
+  "short_name": "Arihant ERP",
+  "description": "Arihant ERP foundation for masters and production costing",
+  "start_url": "./erp.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f8fafc",
+  "theme_color": "#1e2342",
+  "icons": [
+    {
+      "src": "logo.jpeg",
+      "sizes": "512x512",
+      "type": "image/jpeg",
+      "purpose": "any"
+    }
+  ]
+}
