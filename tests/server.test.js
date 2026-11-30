@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { mkdtemp, rm } from "node:fs/promises";
+import { mkdtemp, readdir, rm } from "node:fs/promises";
 import { DatabaseSync } from "node:sqlite";
 import { Readable } from "node:stream";
 import os from "node:os";
@@ -293,4 +293,5 @@ test("manual backup captures live WAL data and passes SQLite integrity check", a
   } finally {
     restored.close();
   }
+  assert.deepEqual(await readdir(backupDir), [path.basename(destination)]);
 });

@@ -1,5 +1,5 @@
 import { randomBytes } from "node:crypto";
-import { mkdir, rm, stat } from "node:fs/promises";
+import { mkdir, rename, rm, stat } from "node:fs/promises";
 import { DatabaseSync, backup } from "node:sqlite";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -24,12 +24,15 @@ export async function backupDatabase({
     destinationDirectory,
     `arihant-erp-${timestamp}-${randomBytes(4).toString("hex")}.sqlite`
   );
+  const temporary = `${destination}.partial`;
   const sourceDb = new DatabaseSync(source, { readOnly: true });
 
   try {
-    await backup(sourceDb, destination);
-    const backupDb = new DatabaseSync(destination, { readOnly: true });
+    await backup(sourceDb, temporary);
+    const backupDb = new DatabaseSync(temporary);
     try {
+      const journalMode = backupDb.prepare("PRAGMA journal_mode = DELETE").get().journal_mode;
+      if (journalMode !== "delete") throw new Error("Could not finalize the backup as a standalone SQLite file.");
       const result = backupDb.prepare("PRAGMA integrity_check").get();
       if (result.integrity_check !== "ok") {
         throw new Error(`SQLite integrity check failed: ${result.integrity_check}`);
@@ -37,9 +40,14 @@ export async function backupDatabase({
     } finally {
       backupDb.close();
     }
+    await rename(temporary, destination);
     return destination;
   } catch (error) {
-    await rm(destination, { force: true });
+    await Promise.all([
+      rm(temporary, { force: true }),
+      rm(`${temporary}-shm`, { force: true }),
+      rm(`${temporary}-wal`, { force: true })
+    ]);
     throw error;
   } finally {
     sourceDb.close();
