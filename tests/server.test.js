@@ -1,10 +1,12 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { mkdtemp, rm } from "node:fs/promises";
+import { DatabaseSync } from "node:sqlite";
 import { Readable } from "node:stream";
 import os from "node:os";
 import path from "node:path";
 import { createErpServer } from "../server.js";
+import { backupDatabase } from "../scripts/backup.js";
 
 const setupKey = "test-only-bootstrap-key-which-is-long-enough";
 
@@ -270,4 +272,25 @@ test("ERP rejects cross-origin mutations", async (t) => {
     body: { code: "X", name: "Injected", type: "Customer" }
   });
   assert.equal(response.status, 403);
+});
+
+test("manual backup captures live WAL data and passes SQLite integrity check", async (t) => {
+  const directory = await mkdtemp(path.join(os.tmpdir(), "arihant-erp-backup-"));
+  const sourcePath = path.join(directory, "source.sqlite");
+  const backupDir = path.join(directory, "backups");
+  const db = new DatabaseSync(sourcePath);
+  t.after(async () => {
+    db.close();
+    await rm(directory, { recursive: true, force: true });
+  });
+  db.exec("PRAGMA journal_mode = WAL; CREATE TABLE records (value TEXT NOT NULL); INSERT INTO records VALUES ('saved');");
+
+  const destination = await backupDatabase({ sourcePath, backupDir });
+  const restored = new DatabaseSync(destination, { readOnly: true });
+  try {
+    assert.equal(restored.prepare("SELECT value FROM records").get().value, "saved");
+    assert.equal(restored.prepare("PRAGMA integrity_check").get().integrity_check, "ok");
+  } finally {
+    restored.close();
+  }
 });

@@ -1,4 +1,5 @@
 /data/
+/backups/
 *.sqlite
 *.sqlite-shm
 *.sqlite-wal

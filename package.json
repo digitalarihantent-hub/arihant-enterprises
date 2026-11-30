@@ -6,6 +6,7 @@
     "node": ">=24.0.0"
   },
   "scripts": {
+    "backup": "node scripts/backup.js",
     "start": "node server.js",
     "test": "node --test"
   }
